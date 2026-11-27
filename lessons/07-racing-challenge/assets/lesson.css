@@ -4,3 +4,14 @@
 @media(max-width:480px){body{font-size:17px}.card{padding:19px 15px}.prompt-controls{grid-template-columns:1fr}.row button,.row .button{flex:1 1 auto}.tally-row{grid-template-columns:100px 1fr 30px}.top strong{font-size:.95rem}.dialog-body{padding:10px}.scratch-stack{font-size:15px}.sb-label{max-width:76vw}.game-status{min-height:5em}.tabs button{padding:.55rem .65rem;font-size:.93rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{body{background:white;font-size:11pt}.top,.tabs,.game-wrap,.game-controls,.interactive-only,.tt-toolbar,.tt-ink,.tt-content-host>main>.cover .cover-art,button,.button,.footer{display:none!important}main{width:100%;padding:0}.card{box-shadow:none;border:1px solid #aaa;padding:15px;break-inside:auto}.cover{background:white;color:#182b43}.cover p,.cover .label{color:#182b43}.cover h1{font-size:26pt}.cover h1 span{color:#182b43}.split,.mission-grid{display:block}.mission[hidden]{display:block!important}.mission{break-before:page}.mission textarea{min-height:60px}.prompt-grid{display:block}.prompt-card{break-inside:avoid;margin:12px 0}.print-only{display:block}.sb-block{print-color-adjust:exact;-webkit-print-color-adjust:exact}.choice-result{break-inside:avoid}body.print-choice main>.card,body.print-choice main>.footer{display:none!important}body.print-choice main>#next{display:block!important}body.print-choice #next>*:not(#choice-result){display:none!important}body.print-choice #choice-result{display:block!important}.source-note{font-size:9pt}}
+
+.remix-prompts {
+  display: grid;
+  gap: 12px;
+}
+.remix-prompt h3 {
+  margin-top: 0;
+}
+.remix-prompt .feedback {
+  margin-inline-start: .5rem;
+}

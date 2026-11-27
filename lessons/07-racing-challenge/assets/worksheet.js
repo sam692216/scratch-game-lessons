@@ -35,6 +35,24 @@
  const savedPrompt=read('prompt-form',{});if(savedPrompt&&RACE7_PROMPTS[savedPrompt.theme]){$('ai-theme').value=savedPrompt.theme;$('ai-asset').value=['player','obstacle','collect'].includes(savedPrompt.asset)?savedPrompt.asset:'player';if([...$('ai-color').options].some(o=>o.value===savedPrompt.color))$('ai-color').value=savedPrompt.color;$('ai-detail').value=String(savedPrompt.detail||'').slice(0,80);$('ai-prompt').value=String(savedPrompt.prompt||'');}
  $('generate-prompt').onclick=generatePrompt;if(!$('ai-prompt').value)generatePrompt();
  $('copy-prompt').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText($('ai-prompt').value);ok=true;}catch{$('ai-prompt').focus();$('ai-prompt').select();try{ok=document.execCommand('copy');}catch{}}$('copy-status').textContent=ok?'已複製提示詞。':'文字已選取，請按 Ctrl+C 複製。';};
+ document.querySelectorAll('[data-copy-remix]').forEach(button => {
+  button.onclick = async () => {
+   const card = button.closest('.remix-prompt');
+   const prompt = card.querySelector('.remix-prompt-text');
+   const status = card.querySelector('[role="status"]');
+   try {
+    await navigator.clipboard.writeText(prompt.textContent);
+    status.textContent = '已複製提示詞。';
+   } catch {
+    const range = document.createRange();
+    range.selectNodeContents(prompt);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = '文字已選取，請按 Ctrl+C 或用裝置的複製功能。';
+   }
+  };
+ });
  $('download-prompt').onclick=()=>download('第七堂_我的角色提示詞.txt',$('ai-prompt').value,'text/plain;charset=utf-8');
  document.querySelectorAll('[data-ai-check]').forEach(c=>{const k='ai-check-'+c.dataset.aiCheck;c.checked=!!notes[k];c.onchange=()=>{notes[k]=c.checked;write('notes',notes);};});
 
