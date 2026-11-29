@@ -15,3 +15,25 @@
 .remix-prompt .feedback {
   margin-inline-start: .5rem;
 }
+
+.recap-video {
+  display: block;
+  width: min(100%, 784px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: .8rem;
+  background: #11263a;
+}
+.sponsor-poster {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+.sponsor-poster img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: .8rem;
+  margin-bottom: .5rem;
+}
