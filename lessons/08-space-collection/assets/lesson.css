@@ -1,0 +1,86 @@
+:root{color-scheme:light;--ink:#152a46;--muted:#496078;--line:#d4e0eb;--accent:#126385;--space:#10213b;--cyan:#73d8f3;--paper:#f3f7fb}
+*{box-sizing:border-box}
+html{scroll-padding-top:100px}
+body{margin:0;background:#eaf1f8;color:var(--ink);font:18px/1.65 "Microsoft JhengHei","Noto Sans TC",sans-serif}
+a{color:#0a587b}
+button,a.button{font:inherit;font-weight:700}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #e57a1f;outline-offset:3px}
+.top{position:sticky;z-index:5;top:0;background:var(--space);color:white}
+.top-inner{width:min(1180px,100%);padding:.65rem 20px;margin:auto;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top nav,.mission-nav,.controls{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}
+.top a{color:#e7f6ff;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.brand{font-weight:800}
+main{width:min(1180px,100%);margin:auto;padding:24px 20px 44px;display:grid;gap:22px}
+.hero,.card{border-radius:22px;padding:clamp(18px,4vw,43px)}
+.hero{background:#11213a;color:white;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center;overflow:hidden}
+.hero p{max-width:37ch}
+.eyebrow{font-size:.85rem;letter-spacing:.08em;font-weight:700;color:#8fe2fb;margin:0}
+h1,h2,h3{line-height:1.26;margin:0 0 .45em}
+h1{font-size:clamp(2.05rem,6.4vw,4.3rem);letter-spacing:.02em}
+h2{font-size:clamp(1.5rem,3.8vw,2.1rem)}
+h3{font-size:1.18rem}
+p{margin:.5rem 0 .9rem}
+.hero .button{color:#0b2840;background:var(--cyan)}
+.hero-art{min-height:210px;position:relative;background:#122540 url(stage.png) center/cover;border:1px solid #2e4c65;border-radius:18px}
+.hero-art img{position:absolute;image-rendering:auto}
+.hero-ship{width:32%;left:34%;bottom:14%;transform:rotate(-90deg)}
+.hero-rock{width:16%;left:15%;top:15%}
+.hero-battery{width:10%;right:17%;top:13%}
+.card{background:white;border:1px solid var(--line);box-shadow:0 10px 28px #15314a09}
+.play-grid,.pair{display:grid;gap:20px;grid-template-columns:1fr 1fr}
+.play-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.game{background:#12223b;color:white;border-radius:16px;padding:12px;min-width:0}
+.hud{display:flex;justify-content:space-between;padding:0 6px 8px;color:#dfeefa;font-size:.95rem}
+.hud strong{color:#8be6ff}
+canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:none;background:#162743 url(stage.png) center/cover;border-radius:8px}
+.game .controls{margin-top:12px}
+.button,button{display:inline-flex;align-items:center;justify-content:center;padding:.5rem .95rem;min-height:44px;border-radius:10px;border:1px solid transparent;background:var(--accent);color:white;text-decoration:none;cursor:pointer}
+.secondary{background:white;border-color:#c7d8e7;color:#164363}
+button:disabled{opacity:.55;cursor:default}
+.status{min-height:1.4em;margin:.55rem 0 0;font-size:.93rem}
+.rule{display:flex;gap:13px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.rule img{object-fit:contain;flex:0 0 36px}
+.quiet{color:var(--muted);font-size:.9rem}
+.note{background:#eaf6fb;border-left:4px solid #2f95b7;border-radius:8px;padding:11px 15px}
+.panel,.mission{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2.3vw,22px)}
+.mission{margin:16px 0}
+.role-title{display:flex;gap:12px;align-items:center}
+.role-title img{width:38px;height:38px;object-fit:contain}
+.role-title h3{margin:0}
+.mission ul,.checklist{padding-left:1.4em}
+.mission li{margin:.35rem 0}
+.section-head{display:flex;gap:1rem;align-items:start;justify-content:space-between;flex-wrap:wrap}
+#progress,.mission-nav a{display:inline-block;padding:.25rem .65rem;background:#eaf5fa;color:#164765;border-radius:.5rem;font-size:.92rem;white-space:nowrap}
+.mission-nav a{font-weight:700}
+details{background:white;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:.65rem 0}
+summary{cursor:pointer;font-weight:700;color:#174760}
+.script-grid{display:grid;gap:16px;margin-top:12px}
+.scratch-stack{min-width:0;overflow-x:auto;background:#f6f8fb;border:1px solid #e1eaf2;padding:9px;border-radius:10px;color:#fff;font-weight:700}
+.scratch-stack h4{color:var(--ink);margin:0 0 7px;font-size:.96rem}
+.sb-block{margin-bottom:2px;border:1px solid #0004;border-radius:5px;width:max-content;max-width:100%}
+.sb-label{padding:5px 8px;overflow-wrap:anywhere;font-size:.95rem}
+.sb-hat{border-radius:18px 16px 4px 4px;padding-top:4px}
+.sb-substack{margin-left:12px;background:#f6f8fb;padding:3px 0 3px 4px;min-height:22px}
+.sb-bottom{height:7px}
+.sb-input,.sb-menu{display:inline-block;background:white;color:#223447;padding:0 6px;border-radius:99px;font-weight:600;font-size:.9em;max-width:100%}
+.sb-menu{border-radius:4px}
+.sb-reporter{display:inline-block;color:#fff;padding:1px 6px;border-radius:9px;border:1px solid #fff5;font-size:.92em}
+.event{background:#eeba2c;color:#30261a}
+.control{background:#a45605;color:#fff}
+.motion{background:#245db3;color:#fff}
+.looks{background:#753ec4;color:#fff}
+.sensing{background:#176985;color:#fff}
+.operator{background:#237c48;color:#fff}
+.data{background:#ad4a12;color:#fff}
+.check-item{display:flex;align-items:center;gap:.55rem;font-weight:700}
+.check-item input{width:19px;height:19px;accent-color:#136a89}
+.order-options{display:flex;flex-wrap:wrap;gap:.6rem}
+.order-block{border-color:#0003}
+.sequence{min-height:2.3rem;padding-left:1.5rem}
+.sequence li{margin:.3rem 0}
+#order-result{margin-bottom:1rem}
+footer{color:#4b647c;text-align:center;font-size:.9rem}
+@media(max-width:740px){.play-grid,.pair,.hero{grid-template-columns:1fr}.hero-art{min-height:165px}.hero-ship{width:24%;max-width:110px;left:39%}.hero-rock{width:13%;max-width:70px}.hero-battery{width:8%;max-width:44px}}
+@media(max-width:440px){body{font-size:16px}main{padding:14px 10px 30px}.card,.hero{border-radius:14px}.top-inner{gap:.2rem;padding:7px 12px}.top nav{font-size:.92em}.sb-label{font-size:.88rem}.sb-substack{margin-left:6px}.scratch-stack{padding:5px}}
+@media print{.top,.hero-art,.game,.controls,.button,#reset-progress{display:none!important}.card{box-shadow:none}.sb-block{print-color-adjust:exact}}

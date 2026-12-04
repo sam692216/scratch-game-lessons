@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="國小三、四年級 Scratch 第八堂。試玩太空收集，照完整積木圖做出自己的遊戲。">
+  <title>Scratch 第八堂｜太空收集任務</title>
+  <link rel="icon" href="assets/ship.png">
+  <link rel="stylesheet" href="assets/lesson.css">
+  <link rel="stylesheet" href="assets/teaching-tools.css">
+  <script src="assets/lesson.js" defer></script>
+  <script src="assets/teaching-tools.js" defer></script>
+</head>
+<body data-teaching-page="lesson8-space" data-teaching-storage="afu-scratch-lesson8-space-annotations">
+  <header class="top">
+    <div class="top-inner"><a class="brand" href="#intro">阿福教練 · Scratch 第八堂</a>
+      <nav aria-label="學習單導覽">
+        <a href="#play">試玩</a><a href="#download">下載</a><a href="#blocks">拼積木</a><a href="#check">試排與檢查</a>
+      </nav>
+    </div>
+  </header>
+  <main data-teaching-root>
+    <section class="hero" id="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">三、四年級｜接續 60 秒賽車挑戰</p>
+        <h1 id="title">太空收集任務</h1>
+        <p>開著救援太空船，閃過隕石、接住能量電池。你能在 60 秒內收集幾顆？</p>
+        <a class="button" href="#play">先玩一局</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="assets/rock.png" class="hero-rock" alt="">
+        <img src="assets/battery.png" class="hero-battery" alt="">
+        <img src="assets/ship.png" class="hero-ship" alt="">
+      </div>
+    </section>
+
+    <section class="card" id="play">
+      <h2>先試玩，找出兩種規則</h2>
+      <div class="play-grid">
+        <div class="game">
+          <div class="hud"><span>得分 <strong id="score">0</strong></span><span>剩餘 <strong id="seconds">60</strong> 秒</span></div>
+          <canvas id="arena" width="480" height="360" tabindex="0" aria-label="太空收集試玩區，使用左右方向鍵移動"></canvas>
+          <div class="controls">
+            <button id="start" type="button">開始／重玩</button>
+            <button id="go-left" class="secondary" type="button" aria-label="向左移動">←</button>
+            <button id="go-right" class="secondary" type="button" aria-label="向右移動">→</button>
+          </div>
+          <p id="game-status" class="status" role="status">按「開始／重玩」，再把滑鼠移到遊戲畫面上。</p>
+        </div>
+        <div class="play-guide">
+          <h3>怎麼玩</h3>
+          <p>滑鼠左右移動，太空船就會跟著走。試玩區也支援鍵盤 ← → 和下方方向按鈕。</p>
+          <div class="rule"><img src="assets/battery.png" width="24" height="36" alt=""><div><strong>接到電池</strong><br>加 1 分，這顆電池馬上消失。</div></div>
+          <div class="rule"><img src="assets/rock.png" width="35" height="35" alt=""><div><strong>閃過隕石</strong><br>分數不變。撞到隕石或時間到，任務就結束。</div></div>
+          <p class="quiet">這裡是網頁試玩。下方下載的 SB3 才是在 Scratch 裡組裝的專案。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="download">
+      <h2>選一個學生版，開始組裝</h2>
+      <p class="note">第七堂還在做？先打開上次存的賽車，完成剩下的任務。用綠旗確認車子能移動、倒數會走、結束會換背景，存檔後再接太空任務。</p>
+      <div class="pair">
+        <article class="panel">
+          <h3>只有角色版</h3>
+          <p>舞台和三個角色的造型都準備好了。四個程式區都是空的，請自己到左側找積木。</p>
+          <a class="button" id="blank-download" download href="downloads/太空收集任務_只有角色版.sb3">下載只有角色版</a>
+        </article>
+        <article class="panel">
+          <h3>積木全拆版（84 塊）</h3>
+          <p>每塊可拖動的積木都放在各自的程式區。請先點對舞台或角色，再對照完整積木圖把它們接回去。</p>
+          <a class="button" id="split-download" download href="downloads/太空收集任務_積木全拆版.sb3">下載積木全拆版</a>
+        </article>
+      </div>
+      <p>在 Scratch 選「檔案」→ 從電腦載入下載的 SB3。照下面四個任務做，每完成一小段就按綠旗測試，最後另存成自己的作品。</p>
+    </section>
+
+    <section class="card" id="blocks">
+      <div class="section-head"><div><h2>四個任務，對照積木排排看</h2><p>先看要完成什麼，再展開完整積木圖。積木顏色會指引你到左側分類找。</p></div><strong id="progress" aria-live="polite">完成 0／4</strong></div>
+      <nav class="mission-nav" aria-label="任務捷徑">
+        <a href="#stage">1 舞台</a><a href="#ship">2 太空船</a><a href="#rock">3 隕石</a><a href="#battery">4 能量電池</a>
+      </nav>
+
+      <article class="mission" id="stage">
+        <div class="role-title"><img src="assets/stage.png" alt=""><h3>1　舞台</h3></div>
+        <p>負責開局、記住得分和時間，最後換上結束背景。</p>
+        <ul><li>在「變數」準備三個共用變數：得分、剩餘秒數、遊戲中。只有角色版要先建立，積木全拆版已經有。得分和剩餘秒數可勾選顯示，遊戲中可隱藏。</li><li>開局先換「太空航道」，設為 0 分、60 秒、遊戲中＝1，再廣播「開始任務」。在「事件」的廣播選單建立需要的訊息。</li><li>把「等待 1 秒」和「剩餘秒數改變 -1」放在重複裡。收到「遊戲結束」時停止舞台的其他程式，再換成「任務結束」。</li></ul>
+        <details><summary>展開舞台的完整積木圖（2 組）</summary><div class="script-grid"><div class="scratch-stack"><h4>開局與倒數</h4><div class="sb-block event sb-hat"><div class="sb-label">當綠旗被點擊</div></div><div class="sb-block looks"><div class="sb-label">背景換成 <span class="sb-menu">太空航道</span></div></div><div class="sb-block data"><div class="sb-label">變數［得分］設為 <span class="sb-input">0</span></div></div><div class="sb-block data"><div class="sb-label">變數［剩餘秒數］設為 <span class="sb-input">60</span></div></div><div class="sb-block data"><div class="sb-label">變數［遊戲中］設為 <span class="sb-input">1</span></div></div><div class="sb-block event"><div class="sb-label">廣播訊息 <span class="sb-input">開始任務</span></div></div><div class="sb-block control sb-c"><div class="sb-label">重複直到 <span class="sb-reporter operator"><span class="sb-reporter operator"><span class="sb-reporter data">剩餘秒數</span> ＝ <span class="sb-input">0</span></span> 或 <span class="sb-reporter operator"><span class="sb-reporter data">遊戲中</span> ＝ <span class="sb-input">0</span></span></span></div><div class="sb-substack"><div class="sb-block control"><div class="sb-label">等待 <span class="sb-input">1</span> 秒</div></div><div class="sb-block data"><div class="sb-label">變數［剩餘秒數］改變 <span class="sb-input">-1</span></div></div></div><div class="sb-bottom"></div></div><div class="sb-block data"><div class="sb-label">變數［遊戲中］設為 <span class="sb-input">0</span></div></div><div class="sb-block event"><div class="sb-label">廣播訊息 <span class="sb-input">遊戲結束</span></div></div></div><div class="scratch-stack"><h4>切換結束背景</h4><div class="sb-block event sb-hat"><div class="sb-label">當收到訊息 <span class="sb-menu">遊戲結束</span></div></div><div class="sb-block control"><div class="sb-label">停止［這個物件的其它程式］</div></div><div class="sb-block looks"><div class="sb-label">背景換成 <span class="sb-menu">任務結束</span></div></div></div></div></details>
+        <p class="note"><strong>試一試</strong>　只接好舞台後按綠旗，應看到 0 分和 60 秒，等一秒才變 59。</p>
+        <label class="check-item"><input type="checkbox" data-mission="stage"> 我已在 Scratch 測試這一關</label>
+      </article>
+
+      <article class="mission" id="ship">
+        <div class="role-title"><img src="assets/ship.png" alt=""><h3>2　救援太空船</h3></div>
+        <p>讓太空船跟滑鼠左右移動。</p>
+        <ul><li>收到「開始任務」就回到 x＝0、y＝-129，再顯示。</li><li>從淺藍色「偵測」找「鼠標的 x」，放進藍色「x 設為」的數字格。持續跟著滑鼠，直到遊戲中＝0。</li><li>收到「遊戲結束」就隱藏。</li></ul>
+        <details><summary>展開救援太空船的完整積木圖（2 組）</summary><div class="script-grid"><div class="scratch-stack"><h4>跟著滑鼠移動</h4><div class="sb-block event sb-hat"><div class="sb-label">當收到訊息 <span class="sb-menu">開始任務</span></div></div><div class="sb-block motion"><div class="sb-label">定位到 x：<span class="sb-input">0</span> y：<span class="sb-input">-129</span></div></div><div class="sb-block looks"><div class="sb-label">顯示</div></div><div class="sb-block control sb-c"><div class="sb-label">重複直到 <span class="sb-reporter operator"><span class="sb-reporter data">遊戲中</span> ＝ <span class="sb-input">0</span></span></div><div class="sb-substack"><div class="sb-block motion"><div class="sb-label">x 設為 <span class="sb-reporter sensing">鼠標的 x</span></div></div></div><div class="sb-bottom"></div></div></div><div class="scratch-stack"><h4>結束時隱藏</h4><div class="sb-block event sb-hat"><div class="sb-label">當收到訊息 <span class="sb-menu">遊戲結束</span></div></div><div class="sb-block looks"><div class="sb-label">隱藏</div></div></div></div></details>
+        <p class="note"><strong>試一試</strong>　按綠旗，滑鼠往左或往右時，太空船應跟著走，高度不變。</p>
+        <label class="check-item"><input type="checkbox" data-mission="ship"> 我已在 Scratch 測試這一關</label>
+      </article>
+
+      <article class="mission" id="rock">
+        <div class="role-title"><img src="assets/rock.png" alt=""><h3>3　隕石</h3></div>
+        <p>從上方不同位置落下來。撞到會結束，閃過可以繼續玩。</p>
+        <ul><li>本體先藏起來，每隔一會兒建立分身。用「隨機取數」讓每顆分身從不同 x 位置出發。</li><li>分身要先顯示，再讓 y 每次改變 -5。碰到太空船就把「遊戲中」設為 0、廣播「遊戲結束」，並刪除這顆分身。</li><li>隕石飛出畫面就刪除。收到「遊戲結束」時也要收掉其他留在畫面上的分身。</li></ul>
+        <details><summary>展開隕石的完整積木圖（3 組）</summary><div class="script-grid"><div class="scratch-stack"><h4>定時建立隕石分身</h4><div class="sb-block event sb-hat"><div class="sb-label">當收到訊息 <span class="sb-menu">開始任務</span></div></div><div class="sb-block looks"><div class="sb-label">隱藏</div></div><div class="sb-block control"><div class="sb-label">等待 <span class="sb-input">1.5</span> 秒</div></div><div class="sb-block control sb-c"><div class="sb-label">重複直到 <span class="sb-reporter operator"><span class="sb-reporter data">遊戲中</span> ＝ <span class="sb-input">0</span></span></div><div class="sb-substack"><div class="sb-block control"><div class="sb-label">建立 <span class="sb-menu">自己</span> 的分身</div></div><div class="sb-block control"><div class="sb-label">等待 <span class="sb-input">1.35</span> 秒</div></div></div><div class="sb-bottom"></div></div></div><div class="scratch-stack"><h4>落下與碰撞</h4><div class="sb-block control sb-hat"><div class="sb-label">當分身產生</div></div><div class="sb-block motion"><div class="sb-label">定位到 x：<span class="sb-reporter operator"><span class="sb-input">-202</span> 到 <span class="sb-input">202</span> 隨機取數</span> y：<span class="sb-input">176</span></div></div><div class="sb-block looks"><div class="sb-label">顯示</div></div><div class="sb-block control sb-c"><div class="sb-label">重複直到 <span class="sb-reporter operator"><span class="sb-reporter operator"><span class="sb-reporter motion">y 座標</span> ＜ <span class="sb-input">-175</span></span> 或 <span class="sb-reporter operator"><span class="sb-reporter data">遊戲中</span> ＝ <span class="sb-input">0</span></span></span></div><div class="sb-substack"><div class="sb-block motion"><div class="sb-label">y 改變 <span class="sb-input">-5</span></div></div><div class="sb-block control sb-c"><div class="sb-label">如果 <span class="sb-reporter sensing">碰到 <span class="sb-menu">救援太空船</span>？</span> 那麼</div><div class="sb-substack"><div class="sb-block data"><div class="sb-label">變數［遊戲中］設為 <span class="sb-input">0</span></div></div><div class="sb-block event"><div class="sb-label">廣播訊息 <span class="sb-input">遊戲結束</span></div></div><div class="sb-block control"><div class="sb-label">分身刪除</div></div></div><div class="sb-bottom"></div></div></div><div class="sb-bottom"></div></div><div class="sb-block control"><div class="sb-label">分身刪除</div></div></div><div class="scratch-stack"><h4>收掉畫面上的隕石</h4><div class="sb-block event sb-hat"><div class="sb-label">當收到訊息 <span class="sb-menu">遊戲結束</span></div></div><div class="sb-block looks"><div class="sb-label">隱藏</div></div><div class="sb-block control"><div class="sb-label">分身刪除</div></div></div></div></details>
+        <p class="note"><strong>試一試</strong>　先閃過一顆，再故意撞一次。閃過後分數不變，撞到就換到結束背景。</p>
+        <label class="check-item"><input type="checkbox" data-mission="rock"> 我已在 Scratch 測試這一關</label>
+      </article>
+
+      <article class="mission" id="battery">
+        <div class="role-title"><img src="assets/battery.png" alt=""><h3>4　能量電池</h3></div>
+        <p>從上方掉下來，接到才得分。這是今天的新規則。</p>
+        <ul><li>本體隱藏，等 0.55 秒開始建立分身，每隔 1.15 秒再建立一顆。</li><li>分身從隨機 x 位置出發，顯示後讓 y 每次改變 -4。在「如果碰到救援太空船」裡，先加 1 分，再立刻刪除此分身。</li><li>「如果」外面那一塊刪除，負責清掉漏接的電池。收到結束廣播時，也把還留在畫面上的電池收起來。</li></ul>
+        <details><summary>展開能量電池的完整積木圖（3 組）</summary><div class="script-grid"><div class="scratch-stack"><h4>定時建立電池分身</h4><div class="sb-block event sb-hat"><div class="sb-label">當收到訊息 <span class="sb-menu">開始任務</span></div></div><div class="sb-block looks"><div class="sb-label">隱藏</div></div><div class="sb-block control"><div class="sb-label">等待 <span class="sb-input">0.55</span> 秒</div></div><div class="sb-block control sb-c"><div class="sb-label">重複直到 <span class="sb-reporter operator"><span class="sb-reporter data">遊戲中</span> ＝ <span class="sb-input">0</span></span></div><div class="sb-substack"><div class="sb-block control"><div class="sb-label">建立 <span class="sb-menu">自己</span> 的分身</div></div><div class="sb-block control"><div class="sb-label">等待 <span class="sb-input">1.15</span> 秒</div></div></div><div class="sb-bottom"></div></div></div><div class="scratch-stack"><h4>落下、接到才加分</h4><div class="sb-block control sb-hat"><div class="sb-label">當分身產生</div></div><div class="sb-block motion"><div class="sb-label">定位到 x：<span class="sb-reporter operator"><span class="sb-input">-202</span> 到 <span class="sb-input">202</span> 隨機取數</span> y：<span class="sb-input">176</span></div></div><div class="sb-block looks"><div class="sb-label">顯示</div></div><div class="sb-block control sb-c"><div class="sb-label">重複直到 <span class="sb-reporter operator"><span class="sb-reporter operator"><span class="sb-reporter motion">y 座標</span> ＜ <span class="sb-input">-175</span></span> 或 <span class="sb-reporter operator"><span class="sb-reporter data">遊戲中</span> ＝ <span class="sb-input">0</span></span></span></div><div class="sb-substack"><div class="sb-block motion"><div class="sb-label">y 改變 <span class="sb-input">-4</span></div></div><div class="sb-block control sb-c"><div class="sb-label">如果 <span class="sb-reporter sensing">碰到 <span class="sb-menu">救援太空船</span>？</span> 那麼</div><div class="sb-substack"><div class="sb-block data"><div class="sb-label">變數［得分］改變 <span class="sb-input">1</span></div></div><div class="sb-block control"><div class="sb-label">分身刪除</div></div></div><div class="sb-bottom"></div></div></div><div class="sb-bottom"></div></div><div class="sb-block control"><div class="sb-label">分身刪除</div></div></div><div class="scratch-stack"><h4>收掉畫面上的電池</h4><div class="sb-block event sb-hat"><div class="sb-label">當收到訊息 <span class="sb-menu">遊戲結束</span></div></div><div class="sb-block looks"><div class="sb-label">隱藏</div></div><div class="sb-block control"><div class="sb-label">分身刪除</div></div></div></div></details>
+        <p class="note"><strong>試一試</strong>　接一顆只加 1 分，這顆電池立即消失。再漏接一顆，檢查得分維持原樣。</p>
+        <label class="check-item"><input type="checkbox" data-mission="battery"> 我已在 Scratch 測試這一關</label>
+      </article>
+      <button type="button" id="reset-progress" class="secondary">重設任務勾選</button>
+    </section>
+
+    <section class="card" id="check">
+      <h2>排排看，接到電池要做哪三步？</h2>
+      <p>依順序點三塊積木，再按「檢查順序」。</p>
+      <div class="order-options" id="order-options">
+        <button type="button" class="order-block control" data-step="delete">刪除此分身</button>
+        <button type="button" class="order-block sensing" data-step="touch">如果碰到［救援太空船］</button>
+        <button type="button" class="order-block data" data-step="score">將［得分］改變（1）</button>
+      </div>
+      <ol id="sequence" class="sequence" aria-label="你排的順序"></ol>
+      <div class="controls"><button id="check-order" type="button">檢查順序</button><button id="clear-order" type="button" class="secondary">重新排</button></div>
+      <p id="order-result" class="status" role="status"></p>
+      <h3>回到 Scratch，試這四種情況</h3>
+      <ul class="checklist">
+        <li>接到一顆電池，只加 1 分，電池消失。</li>
+        <li>漏接電池或閃過隕石，得分維持原樣。</li>
+        <li>撞到隕石或時間走到 0，都切換到結束畫面。</li>
+        <li>再按綠旗，回到太空航道，顯示 0 分和 60 秒。</li>
+      </ul>
+      <p class="note">完成後試改電池產生時的等待秒數。它會掉得更快，還是更常出現？改一個數字，再玩一局找答案！</p>
+    </section>
+
+    <footer>阿福教練 · Scratch 第八堂｜試玩、組裝、測試後記得存檔</footer>
+  </main>
+</body>
+</html>
