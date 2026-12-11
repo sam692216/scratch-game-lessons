@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172741">
+<title>點亮我的聖誕樹｜Scratch 互動學習單</title>
+<style>
+:root {color-scheme:light; --night:#172741; --ink:#25354a; --paper:#fffcf5; --berry:#a02f45; --pine:#155e51; --line:#e5dccb; --gold:#ffe19b; font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif; line-height:1.65; color:var(--ink); background:#f6f0e4}
+*{box-sizing:border-box} body{margin:0} h1,h2,h3,p,figure{margin:0} h2,h3{line-height:1.35} h2{font-size:clamp(1.5rem,4vw,2.15rem)} h3{font-size:1.15rem} a{color:var(--pine)} img{display:block;max-width:100%} button,input{font:inherit} button{cursor:pointer} :focus-visible{outline:3px solid #1475b5;outline-offset:4px} [hidden]{display:none!important}
+.wrap{width:min(1120px,100% - 40px);margin:auto}
+header{background:var(--night);color:#fff7e8} .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid #ffffff2a} .top p{font-weight:700} nav{display:flex;flex-wrap:wrap;gap:6px 18px} nav a{color:#fff7e8;text-decoration:none} nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:clamp(24px,5vw,64px);padding:clamp(28px,5vw,64px) 0}
+h1{font-size:clamp(2.1rem,6vw,4.5rem);line-height:1.12;letter-spacing:.025em;color:var(--gold);margin:7px 0 16px}
+.hero-copy>p{max-width:29em;color:#f1e9dc}.hero-copy .kicker{font-weight:700;color:#dbe7f6}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 15px;border:1px solid transparent;border-radius:9px;text-decoration:none;background:var(--pine);color:white;font-weight:700}
+.btn:hover{filter:brightness(1.12)} .btn.light{background:var(--gold);color:var(--night)} .btn.outline{background:var(--paper);border-color:#8aa89c;color:var(--pine)}
+.demo{border:1px solid #93a8cb88;border-radius:16px;overflow:hidden;box-shadow:0 12px 32px #0004;background:#223656}
+.stage{position:relative;aspect-ratio:4/3;background:#1c3151 url("素材/示範/雪夜聖誕樹.png") center/cover} .star{position:absolute;top:25.5556%;left:50%;transform:translate(-50%,-50%);width:15%;min-width:44px;aspect-ratio:72/64;padding:0;background:none;border:0;border-radius:12px} .star img{width:100%} .star:hover{filter:brightness(1.2)} .star:focus-visible{outline-color:var(--gold)}
+.bubble{position:absolute;top:14%;left:58%;max-width:39%;padding:6px 10px;border-radius:10px;background:#fffdf5;color:#182944;font-size:clamp(.82rem,2vw,1rem);line-height:1.4;overflow-wrap:anywhere;box-shadow:0 3px 12px #0004;pointer-events:none}
+.demo-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px}.demo-controls p{font-size:.9rem;color:#f5ebdb}
+main{padding:28px 0 56px;display:grid;gap:22px} section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3.8vw,34px);scroll-margin-top:14px} section>header{background:none;color:inherit;margin-bottom:16px}.step{color:var(--berry);font-size:.88rem;font-weight:800;letter-spacing:.08em;margin-bottom:4px}
+ol{padding-left:1.55em;margin:8px 0} li+li{margin-top:5px} .grid{display:grid;gap:12px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel,.asset{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.panel{padding:14px}.panel h3,.asset h3{margin-bottom:6px}.asset-body{padding:12px}.asset p{font-size:.93rem;margin-bottom:8px}.asset img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f4eee3}.asset.scenery img{object-fit:cover}.asset.star-art img{object-fit:contain;padding:9px}
+.blocks{display:grid;justify-items:start;gap:0;margin:12px 0;font-weight:700}.block{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:8px 10px;min-height:37px;border:1px solid #603eac;border-radius:4px;background:#7455ba;color:#fff;max-width:100%}.block.event{border-color:#bd8211;background:#ffd060;color:#432900;border-radius:14px 14px 4px 4px}.field{display:inline-block;background:#fff;color:#432a79;border-radius:6px;padding:0 6px;overflow-wrap:anywhere;max-width:100%}
+.note{background:#f8efd9;border-left:4px solid #c58d37;padding:10px 12px;border-radius:4px;margin-top:12px}.subgroup{margin-top:20px}.subgroup>h3{margin-bottom:5px}.subgroup>.grid{margin-top:10px}
+.write{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:12px 0}.write label{display:grid;gap:4px;flex:1;min-width:min(100%,240px);font-weight:700}.write input{width:100%;padding:8px 10px;border:1px solid #808998;border-radius:8px}.feedback{min-height:1.65em;color:var(--pine);font-weight:700} details{margin-top:12px} summary{cursor:pointer;font-weight:700;color:var(--pine)} .examples{display:grid;gap:6px;margin-top:8px}.example{width:fit-content;text-align:left;color:var(--pine);background:#f3f8f3;border:1px solid #c7d9cd;border-radius:8px;padding:7px 10px}.example:hover{background:#e1f0e8}
+.checks{margin-top:12px;display:grid;gap:7px}.checks label{display:flex;align-items:center;gap:8px}.checks input{width:19px;height:19px;accent-color:var(--pine)} footer{border-top:1px solid var(--line);padding:14px 0 24px;font-size:.9rem}
+@media(max-width:750px){.hero,.two{grid-template-columns:1fr}.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:470px){.three{grid-template-columns:1fr}.wrap{width:calc(100% - 24px)}}
+.trio-stage .trio-left{left:35%;top:62%}.trio-stage .trio-right{left:65%;top:62%}.trio-stage .bubble{top:5%;left:4%;max-width:39%}.block.broadcast{background:#ffd060;border-color:#bd8211;color:#432900}#three-stars figure{align-self:start}#three-stars .subgroup>.grid{margin-top:12px}</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap">
+    <div class="top"><p>獅湖國小 Scratch 社團</p><nav aria-label="學習單目錄"><a href="#start">下載</a><a href="#blocks">拼積木</a><a href="#remix">改編素材</a><a href="#three-stars">三顆星星</a><a href="#share">展示</a></nav></div>
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Scratch 互動學習單</p>
+        <h1>點亮我的<br>聖誕樹</h1>
+        <p>把一句祝福藏在星星裡。請同學點亮它，就能讀到你想說的話。</p>
+        <div class="actions"><a class="btn light" href="#start">開始做賀卡 ↓</a></div>
+      </div>
+      <figure class="demo" id="demo">
+        <div class="stage">
+          <button class="star" id="star" type="button" aria-label="點亮樹頂星星" aria-pressed="false"><img id="star-image" src="素材/示範/灰色星星.png" alt=""></button>
+          <p id="bubble" class="bubble" role="status" hidden></p>
+        </div>
+        <figcaption class="demo-controls"><p>網頁試玩 · 點一下樹頂星星</p><button class="btn light" type="button" id="reset" aria-label="綠旗重設星星">⚑ 綠旗重設</button></figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="start"><header><p class="step">第 1 步</p><h2>下載學生練習檔</h2></header>
+    <p>練習檔有一張聖誕樹背景、一顆星星、灰色和金色兩個造型，以及五塊散開的積木。</p>
+    <div class="actions"><a class="btn" href="素材/點亮我的聖誕樹_學生練習版.sb3" download>下載學生練習版 .sb3</a></div>
+    <ol><li>打開 Scratch 3，從「檔案」選「從你的電腦載入」，打開剛下載的檔案。</li><li>在角色區選「星星」，再切到「程式」分頁。看到五塊積木，就能開始拼。</li></ol>
+  </section>
+
+  <section id="blocks"><header><p class="step">第 2 步</p><h2>把五塊積木接成兩串</h2></header>
+    <div class="grid two">
+      <article class="panel"><h3>① 按綠旗，讓星星變灰</h3>
+        <div class="blocks" aria-label="第一串積木"><div class="block event">當綠旗被點擊</div><div class="block">造型換成 <span class="field">灰色星星 ▾</span></div></div>
+        <p>先接這兩塊。整張賀卡每次開場時，都從灰色星星開始。</p>
+      </article>
+      <article class="panel"><h3>② 點星星，讓它亮起來</h3>
+        <div class="blocks" aria-label="第二串積木"><div class="block event">當角色被點擊</div><div class="block">造型換成 <span class="field">金色星星 ▾</span></div><div class="block">說出 <span class="field">聖誕快樂！</span> 持續 <span class="field">3</span> 秒</div></div>
+        <p>先換金色，再說出祝福。把範例文字換成你自己的話。</p>
+      </article>
+    </div>
+    <p class="note"><strong>拼好就試</strong>　按綠旗 → 點星星 → 讀祝福 → 再按綠旗。祝福消失後，星星會亮到下一次按綠旗。</p>
+  </section>
+
+  <section id="message"><header><p class="step">第 3 步</p><h2>寫一句自己的祝福</h2></header>
+    <p>先想要寫給誰，再加上一件真的發生過的事。你可以邀同學試玩、祝朋友聖誕快樂，或謝謝上課時幫過你的人。</p>
+    <form class="write" id="message-form">
+      <label for="message-input">我的一句話<input id="message-input" maxlength="54" placeholder="謝謝你幫我找到少接的積木！"></label>
+      <button class="btn" type="submit">用這句話試玩</button>
+      <button class="btn outline" id="restore-message" type="button">恢復示範祝福</button>
+    </form>
+    <p class="feedback" id="feedback" role="status"></p>
+    <p>網頁用來試讀。想把這句話放進賀卡，請在 Scratch 的「說出」積木輸入，再存檔。讀不完可以改成 5 秒。</p>
+    <details><summary>看 10 句祝福、分享和感謝範例</summary>
+      <div class="examples" id="examples">
+        <button class="example" type="button">歡迎來玩我的雪橇遊戲！你能幫我收集三份禮物嗎？</button>
+        <button class="example" type="button">我把太空船換成雪橇。聖誕樹上還藏了一句話，點點看！</button>
+        <button class="example" type="button">我找到少接的積木，小貓終於會一直走了！</button>
+        <button class="example" type="button">你的電流急急棒最後一個彎好難！我過關時超開心。</button>
+        <button class="example" type="button">謝謝你發現我的賽車忘了歸零。你是我的除錯隊友！</button>
+        <button class="example" type="button">祝你寒假每天都有一個新點子，像收集太空寶物一樣！</button>
+        <button class="example" type="button">祝獅湖國小 Scratch 社團的大家聖誕快樂！</button>
+        <button class="example" type="button">謝謝阿福教練教我控制賽車。我第一次轉彎成功了！</button>
+        <button class="example" type="button">謝謝老師讓我上台介紹作品。看到同學試玩，我好開心！</button>
+        <button class="example" type="button">如果你點亮這顆星星，就送你一個好心情！</button>
+      </div>
+    </details>
+  </section>
+
+  <section id="remix"><header><p class="step">第 4 步 · 選做</p><h2>把賀卡改成自己的風格</h2></header>
+    <p>先挑一項改編。你可以換背景、手繪一棵樹，或設計樹頂的新星星。</p>
+    <div class="subgroup"><h3>挑一張背景，自己畫樹</h3>
+      <p>在 Scratch 選「上傳背景」，再到「背景」分頁，用筆刷在中央畫樹。</p>
+      <div class="grid three">
+        <article class="asset scenery"><img loading="lazy" src="素材/Scratch背景圖/雪夜小村.png" alt="雪夜小村"><div class="asset-body"><h3>雪夜小村</h3><a class="btn outline" href="素材/Scratch背景圖/雪夜小村.png" download aria-label="下載雪夜小村 PNG">下載 PNG</a></div></article>
+        <article class="asset scenery"><img loading="lazy" src="素材/Scratch背景圖/暖暖聖誕客廳.png" alt="暖暖聖誕客廳"><div class="asset-body"><h3>暖暖聖誕客廳</h3><a class="btn outline" href="素材/Scratch背景圖/暖暖聖誕客廳.png" download aria-label="下載暖暖聖誕客廳 PNG">下載 PNG</a></div></article>
+        <article class="asset scenery"><img loading="lazy" src="素材/Scratch背景圖/雪人公園.png" alt="雪人公園"><div class="asset-body"><h3>雪人公園</h3><a class="btn outline" href="素材/Scratch背景圖/雪人公園.png" download aria-label="下載雪人公園 PNG">下載 PNG</a></div></article>
+      </div>
+    </div>
+    <div class="subgroup"><h3>三種聖誕樹畫法</h3>
+      <p>每張圖的左邊是線稿，右邊是上色範例。先照著畫形狀，再換上你喜歡的顏色。</p>
+      <div class="grid three">
+        <article class="asset "><img loading="lazy" src="素材/畫法示意圖/三角形疊疊樹.png" alt="三角形疊疊樹"><div class="asset-body"><h3>三角形疊疊樹</h3><p>畫三層三角形，從上到下越畫越大。</p><a class="btn outline" href="素材/畫法示意圖/三角形疊疊樹.png" download aria-label="下載三角形疊疊樹 PNG">下載 PNG</a></div></article>
+        <article class="asset "><img loading="lazy" src="素材/畫法示意圖/左右斜線樹.png" alt="左右斜線樹"><div class="asset-body"><h3>左右斜線樹</h3><p>畫直樹幹，往兩邊畫斜線。</p><a class="btn outline" href="素材/畫法示意圖/左右斜線樹.png" download aria-label="下載左右斜線樹 PNG">下載 PNG</a></div></article>
+        <article class="asset "><img loading="lazy" src="素材/畫法示意圖/一筆來回樹.png" alt="一筆來回樹"><div class="asset-body"><h3>一筆來回樹</h3><p>從樹頂左右來回，越畫越寬。</p><a class="btn outline" href="素材/畫法示意圖/一筆來回樹.png" download aria-label="下載一筆來回樹 PNG">下載 PNG</a></div></article>
+      </div>
+    </div>
+    <div class="subgroup"><h3>換一顆會亮的星星</h3>
+      <p>選原本的星星角色，在「造型」分頁畫出新星星，或用「上傳造型」加入 PNG。複製一份改成灰色，保持兩個造型對齊，再把兩個「造型換成」下拉選單分別改成新的灰色和金色造型。</p>
+      <div class="grid three">
+        <article class="asset star-art"><img loading="lazy" src="素材/點亮星星造型/五角星.png" alt="五角星"><div class="asset-body"><h3>五角星</h3><p>用直線畫出五個尖角。</p><a class="btn outline" href="素材/點亮星星造型/五角星.png" download aria-label="下載五角星 PNG">下載 PNG</a></div></article>
+        <article class="asset star-art"><img loading="lazy" src="素材/點亮星星造型/四角閃光星.png" alt="四角閃光星"><div class="asset-body"><h3>四角閃光星</h3><p>用四條內彎線接起四個尖角。</p><a class="btn outline" href="素材/點亮星星造型/四角閃光星.png" download aria-label="下載四角閃光星 PNG">下載 PNG</a></div></article>
+        <article class="asset star-art"><img loading="lazy" src="素材/點亮星星造型/八道光芒星.png" alt="八道光芒星"><div class="asset-body"><h3>八道光芒星</h3><p>畫一個黃圓，往外加八條短線。</p><a class="btn outline" href="素材/點亮星星造型/八道光芒星.png" download aria-label="下載八道光芒星 PNG">下載 PNG</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="three-stars">
+    <header><p class="step">延伸挑戰</p><h2>三顆星星，三句祝福</h2></header>
+    <div class="grid two">
+      <div>
+        <h3>讓每顆星星說自己的話</h3>
+        <ol>
+          <li>先完成一顆星星。在角色清單對星星按右鍵，選「複製」，做兩次。每個新角色都會帶著兩個造型和兩串積木。</li>
+          <li>把星星放在樹頂、樹左和樹右。可以在編輯畫面拖曳，或在角色欄分別修改 x、y。</li>
+          <li>選取每一顆星星，在它的「說出」積木填入不同的話。例如感謝來試玩的同學、祝福同桌、謝謝教練和老師。</li>
+        </ol>
+        <p class="note"><strong>試一試</strong>　按綠旗，確認三顆都變灰。再照右 → 上 → 左的順序點擊，確認祝福各不相同。</p>
+      </div>
+      <figure class="demo">
+        <div class="stage trio-stage" aria-label="三顆星星網頁試玩">
+          <button class="star" type="button" aria-label="點亮樹頂星" aria-pressed="false" data-note="謝謝同學來玩我的作品，祝大家聖誕快樂！"><img src="素材/示範/灰色星星.png" alt=""></button>
+          <button class="star trio-left" type="button" aria-label="點亮左邊星" aria-pressed="false" data-note="謝謝你幫我找到接錯的積木，你是我的除錯隊友！"><img src="素材/示範/灰色星星.png" alt=""></button>
+          <button class="star trio-right" type="button" aria-label="點亮右邊星" aria-pressed="false" data-note="謝謝教練和老師，讓我有機會上台分享自己的作品！"><img src="素材/示範/灰色星星.png" alt=""></button>
+          <p id="trio-bubble" class="bubble" role="status" hidden></p>
+        </div>
+        <figcaption class="demo-controls"><p>網頁試玩 · 三顆星星都可以點</p><button class="btn light" type="button" id="trio-reset">⚑ 三顆星重設</button></figcaption>
+      </figure>
+    </div>
+    <div class="subgroup">
+      <h3>加一個新指令，讓星星輪流說話</h3>
+      <p>如果快速點了兩顆星星，祝福可能會一起出現。試玩區示範了每次只顯示一句的效果。在 Scratch，先到「事件」積木建立「清除祝福」訊息，再幫<strong>三顆星星</strong>都接上以下程式。</p>
+      <div class="grid two">
+        <article class="panel"><h3>在原本的點擊程式插入廣播</h3>
+          <div class="blocks"><div class="block event">當角色被點擊</div><div class="block broadcast">廣播訊息 <span class="field">清除祝福 ▾</span> 並等待</div><div class="block">造型換成 <span class="field">金色星星 ▾</span></div><div class="block">說出 <span class="field">自己的祝福</span> 持續 <span class="field">3</span> 秒</div></div>
+        </article>
+        <article class="panel"><h3>再加一串接收程式</h3>
+          <div class="blocks"><div class="block event">當收到訊息 <span class="field">清除祝福 ▾</span></div><div class="block">說出 <span class="field" aria-label="空白文字欄">　</span></div></div>
+          <p>用沒有秒數的「說出」積木，把白色欄位清空。所有星星會先收起對話框，這次被點的星星再說自己的話。按綠旗變灰的程式也要保留。</p>
+        </article>
+      </div>
+      <p class="note"><strong>再試一次</strong>　趁第一句還在畫面上，馬上點另一顆。第一句應該消失，只顯示剛點的祝福。</p>
+    </div>
+  </section>
+
+  <section id="share"><header><p class="step">第 5 步</p><h2>存好作品，請同學來點星星</h2></header>
+    <p>從 Scratch 的「檔案」選「下載到你的電腦」，用自己的作品名稱存檔。</p>
+    <div class="checks" role="group" aria-label="展示前自我檢查">
+      <label><input type="checkbox">按綠旗，星星回到灰色。</label>
+      <label><input type="checkbox">點樹頂星星，星星亮起來。</label>
+      <label><input type="checkbox">同桌讀得到我寫的祝福。</label>
+      <label><input type="checkbox">我已下載存檔。</label>
+    </div>
+    <p class="note"><strong>30 秒展示</strong>　先按綠旗，請一位同學點星星，再說「我把＿＿改成＿＿，這句話想送給＿＿。」</p>
+  </section>
+</main>
+<footer><div class="wrap"><a href="#top">回到試玩</a>　·　點亮我的聖誕樹</div></footer>
+<script>
+const star = document.querySelector('#star');
+const starImage = document.querySelector('#star-image');
+const bubble = document.querySelector('#bubble');
+const reset = document.querySelector('#reset');
+const form = document.querySelector('#message-form');
+const input = document.querySelector('#message-input');
+const feedback = document.querySelector('#feedback');
+const defaultMessage = '祝我們班每天都有好事發生！';
+let previewMessage = defaultMessage;
+let hideBubble;
+
+function setStar(lit) {
+  starImage.src = '素材/示範/' + (lit ? '金色星星.png' : '灰色星星.png');
+  star.setAttribute('aria-pressed', String(lit));
+}
+function clearBubble() {
+  clearTimeout(hideBubble);
+  bubble.hidden = true;
+  bubble.textContent = '';
+}
+star.addEventListener('click', () => {
+  clearBubble();
+  setStar(true);
+  bubble.textContent = previewMessage;
+  bubble.hidden = false;
+  hideBubble = setTimeout(clearBubble, 3000);
+});
+reset.addEventListener('click', () => {
+  clearBubble();
+  setStar(false);
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const message = input.value.trim();
+  if (!message) {
+    feedback.textContent = '先寫一句話，或選一個範例。';
+    input.focus();
+    return;
+  }
+  previewMessage = message;
+  feedback.textContent = '已帶入你的文字。回到星星，點一下試讀。';
+  reset.click();
+  star.focus();
+  star.scrollIntoView({block: 'center'});
+});
+document.querySelector('#restore-message').addEventListener('click', () => {
+  previewMessage = defaultMessage;
+  input.value = '';
+  reset.click();
+  feedback.textContent = '已恢復示範祝福。';
+});
+document.querySelector('#examples').addEventListener('click', event => {
+  if (!event.target.matches('button')) return;
+  input.value = event.target.textContent.trim();
+  input.focus();
+  feedback.textContent = '已放進文字欄。你可以先改幾個字，再試玩。';
+});
+
+const trio = document.querySelector('.trio-stage');
+const trioStars = [...trio.querySelectorAll('button[data-note]')];
+const trioBubble = document.querySelector('#trio-bubble');
+let trioTimeout;
+
+function clearTrioBubble() {
+  clearTimeout(trioTimeout);
+  trioBubble.textContent = '';
+  trioBubble.hidden = true;
+}
+
+function setTrioStar(button, isLit) {
+  button.querySelector('img').src = '素材/示範/' + (isLit ? '金色星星.png' : '灰色星星.png');
+  button.setAttribute('aria-pressed', String(isLit));
+}
+
+for (const button of trioStars) {
+  button.addEventListener('click', () => {
+    clearTrioBubble();
+    setTrioStar(button, true);
+    trioBubble.textContent = button.dataset.note;
+    trioBubble.hidden = false;
+    trioTimeout = setTimeout(clearTrioBubble, 3000);
+  });
+}
+
+document.querySelector('#trio-reset').addEventListener('click', () => {
+  clearTrioBubble();
+  for (const button of trioStars) setTrioStar(button, false);
+});
+</script>
+</body>
+</html>
